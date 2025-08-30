@@ -2194,16 +2194,26 @@ def create_app():
                 with gr.Row(visible=True) as row_video:
                     with gr.Column(scale=2):
                         with gr.Accordion(("Video"), open=True, visible=True) as acc_video:
+                            
                             video_prompt = gr.Textbox(placeholder=f'Two dragons fighting in space', value=f'Two dragons fighting in space', label="Video prompt", show_label=True, visible=True, lines=3)
+
                             video_image = gr.Textbox(placeholder=f'sp5rk.png', value=f'sp5rk.png', label="Video promImaget", show_label=True, visible=True)
-                            video_model=gr.Dropdown(defaults_frontend['video_models'], label="Model ID", info="Select a Video model")                            
+
+                            video_model=gr.Dropdown(defaults_frontend['video_models'], label="Model ID", info="Select a Video model")
+
                             video_device=gr.Radio(["cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
+
                             video_compute_type=gr.Radio(["torch.float16","torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
+
                             video_variant=gr.Radio(["fp16"], value="fp16", label="Variant", info="Select a variant type")
-                            video_decode_chunk_size=gr.Slider(8, 24, step=4, value=8, label="decode_chunk_size", info=f"Choose decode_chunk_size."),
-                            video_motion_bucket_id=gr.Slider(100, 540, step=20, value=180, label="motion_bucket_id", info=f"Choose motion_bucket_id."),
-                            video_noise_aug_strength=gr.Slider(0.1, 0.9, step=0.1, value=0.1, label="noise_aug_strength", info=f"Choose noise_aug_strength."),
-                            video_fps=gr.Slider(1, 30, step=1, value=10, label="decode_chunk_size", info=f"Choose decode_chunk_size."),
+
+                            video_decode_chunk_size=gr.Slider(8, 24, step=4, value=8, label="decode_chunk_size", info=f"Choose decode_chunk_size.")
+
+                            video_motion_bucket_id=gr.Slider(100, 540, step=20, value=180, label="motion_bucket_id", info=f"Choose motion_bucket_id.")
+
+                            video_noise_aug_strength=gr.Slider(0.1, 0.9, step=0.1, value=0.1, label="noise_aug_strength", info=f"Choose noise_aug_strength.")
+
+                            video_fps=gr.Slider(1, 30, step=1, value=10, label="decode_chunk_size", info=f"Choose decode_chunk_size.")
                 
                     with gr.Column(scale=1):
                         with gr.Row() as row_video_output:
